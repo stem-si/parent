@@ -73,8 +73,8 @@ body::after{
   50%{transform:scale(1.5);opacity:1}
 }
 a{color:inherit;text-decoration:none}
-img{display:block}
-.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto;position:relative;z-index:1}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto;position:relative;z-index:1;min-width:0}
 
 header{
   height:76px;
@@ -99,6 +99,25 @@ header{
   border:1px solid rgba(255,255,255,.08);
   background:rgba(255,255,255,.02);
   transition:all .25s ease;
+}
+.store-link{
+  display:inline-flex;align-items:center;
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.04em;
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid rgba(87,255,138,.24);
+  background:rgba(87,255,138,.06);
+  box-shadow:0 0 18px rgba(87,255,138,.08);
+  transition:all .25s ease;
+  white-space:nowrap;
+}
+.store-link:hover{
+  transform:translateY(-1px);
+  border-color:rgba(87,255,138,.42);
+  box-shadow:0 0 24px rgba(87,255,138,.16);
 }
 .back-link:hover{color:#fff;border-color:rgba(87,255,138,.28);box-shadow:0 0 20px rgba(87,255,138,.08)}
 .back-link svg{width:14px;height:14px}
@@ -131,6 +150,7 @@ header{
 }
 .eyebrow::after{background:linear-gradient(90deg,rgba(87,255,138,.75),transparent)}
 .hero h1{
+  overflow-wrap:break-word;
   max-width:960px;
   margin:24px auto 22px;
   font-size:clamp(40px,6.8vw,78px);
@@ -239,6 +259,7 @@ header{
 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .card{
+  min-width:0;
   min-height:280px;
   padding:30px;
   display:flex;
@@ -278,6 +299,9 @@ header{
   background:rgba(87,255,138,.06);
   text-shadow:0 0 16px rgba(87,255,138,.25);
   line-height:1.45;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  max-width:100%;
 }
 .card h3{
   margin:24px 0 10px;
@@ -375,7 +399,10 @@ footer{padding:30px 0 40px;color:#7d828a;font-size:12px;position:relative;z-inde
   .brand span{font-size:11px;letter-spacing:.1em}
   .brand img{width:26px;height:32px}
   .back-link span{display:none}
-  .hero h1{font-size:38px}
+  .hero h1{font-size:34px;line-height:1.08}
+  .store-link{padding:9px 12px;font-size:12px}
+  .btn{width:100%;justify-content:center}
+  .hero-actions{align-items:stretch}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -391,10 +418,13 @@ footer{padding:30px 0 40px;color:#7d828a;font-size:12px;position:relative;z-inde
       <img src="assets/domante-mark-white.png" alt="">
       <span>DOMANTE LIMITED</span>
     </a>
-    <a class="back-link" href="index.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-      <span>Back to Domante Limited</span>
-    </a>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+      <a class="store-link" href="https://www.ebay.com/usr/domante" target="_blank" rel="noopener noreferrer">Store</a>
+      <a class="back-link" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>Back to Domante Limited</span>
+      </a>
+    </div>
   </div>
 </header>
 
