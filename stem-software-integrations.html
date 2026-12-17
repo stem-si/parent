@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Stem Software Integrations: the software and networking side of the Stem Tech coin, under Domante Limited.">
+<title>Stem Software Integrations | Domante Limited</title>
+<link rel="icon" type="image/png" href="assets/domante-mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000000;
+  --fg:#f5f5f7;
+  --muted:#a1a6ae;
+  --line:rgba(255,255,255,.10);
+  --neon:#57ff8a;
+  --neon-2:#a0ff5c;
+  --neon-3:#cfffad;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:"Montserrat","Avenir Next","Century Gothic","Trebuchet MS",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:-20% -10% auto -10%;
+  height:70vh;
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 0%, rgba(87,255,138,.18), transparent 62%),
+    radial-gradient(ellipse 30% 40% at 72% 10%, rgba(160,255,92,.16), transparent 60%),
+    radial-gradient(ellipse 25% 35% at 28% 15%, rgba(207,255,173,.10), transparent 60%);
+  pointer-events:none;
+  z-index:0;
+  animation:drift 14s ease-in-out infinite alternate;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 20%, #000 30%, transparent 100%);
+  pointer-events:none;
+  z-index:0;
+}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1);opacity:.9}
+  100%{transform:translate3d(0,24px,0) scale(1.04);opacity:1}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes glowPulse{
+  0%,100%{filter:drop-shadow(0 0 18px rgba(87,255,138,.22)) drop-shadow(0 0 48px rgba(160,255,92,.14))}
+  50%{filter:drop-shadow(0 0 28px rgba(87,255,138,.34)) drop-shadow(0 0 64px rgba(160,255,92,.22))}
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:.5}
+  50%{transform:scale(1.5);opacity:1}
+}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto;position:relative;z-index:1}
+
+header{
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:saturate(180%) blur(22px);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.14em;color:#fff}
+.brand img{
+  width:30px;height:36px;object-fit:contain;
+  filter:drop-shadow(0 0 10px rgba(87,255,138,.45)) drop-shadow(0 0 24px rgba(160,255,92,.2));
+}
+.back-link{
+  display:inline-flex;align-items:center;gap:10px;
+  color:#b8bcc2;font-size:12px;font-weight:500;letter-spacing:.06em;
+  padding:10px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.02);
+  transition:all .25s ease;
+}
+.back-link:hover{color:#fff;border-color:rgba(87,255,138,.28);box-shadow:0 0 20px rgba(87,255,138,.08)}
+.back-link svg{width:14px;height:14px}
+
+.hero{
+  padding:112px 0 96px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+}
+.hero-logo{
+  width:min(160px,42vw);
+  height:auto;
+  margin:0 auto 34px;
+  animation:fadeUp 1s ease both, glowPulse 6s ease-in-out 1s infinite;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--neon);
+  text-shadow:0 0 18px rgba(87,255,138,.35);
+  animation:fadeUp .9s ease .1s both;
+}
+.eyebrow::before,.eyebrow::after{
+  content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,rgba(87,255,138,.75));
+}
+.eyebrow::after{background:linear-gradient(90deg,rgba(87,255,138,.75),transparent)}
+.hero h1{
+  max-width:960px;
+  margin:24px auto 22px;
+  font-size:clamp(40px,6.8vw,78px);
+  line-height:1.04;
+  letter-spacing:-.04em;
+  font-weight:600;
+  color:#fff;
+  animation:fadeUp .9s ease .25s both;
+}
+.hero h1 .neon{
+  background:linear-gradient(95deg, var(--neon) 0%, #caffb0 35%, var(--neon-3) 70%, var(--neon-2) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 24px rgba(87,255,138,.25));
+}
+.hero p{
+  max-width:760px;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:clamp(16px,2vw,20px);
+  line-height:1.8;
+  font-weight:400;
+  animation:fadeUp .9s ease .4s both;
+}
+.hero-actions{
+  margin-top:34px;
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  animation:fadeUp .9s ease .55s both;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 22px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  transition:all .25s ease;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.03);
+  color:#fff;
+}
+.btn:hover{transform:translateY(-2px);border-color:rgba(87,255,138,.35);box-shadow:0 0 24px rgba(87,255,138,.12)}
+.btn-primary{
+  background:rgba(87,255,138,.10);
+  border-color:rgba(87,255,138,.32);
+  color:#fff;
+  box-shadow:0 0 24px rgba(87,255,138,.10);
+}
+.btn-primary:hover{box-shadow:0 0 34px rgba(87,255,138,.18)}
+.btn svg{width:16px;height:16px}
+
+.section{padding:88px 0;border-bottom:1px solid var(--line)}
+.section-head{margin-bottom:34px}
+.section-head h2{
+  font-size:clamp(32px,4.8vw,52px);
+  letter-spacing:-.04em;
+  font-weight:600;
+  line-height:1.08;
+  margin-bottom:14px;
+}
+.section-head p{max-width:720px;color:var(--muted);font-size:16px;line-height:1.8}
+.intro-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:28px;
+  align-items:stretch;
+}
+.intro-panel{
+  padding:32px;
+  background:linear-gradient(180deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.015) 100%);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:28px;
+  backdrop-filter:blur(10px);
+}
+.intro-panel p{color:#b7bcc3;font-size:16px;line-height:1.9}
+.intro-panel p+p{margin-top:18px}
+.intro-points{display:grid;gap:14px}
+.point{
+  padding:20px 22px;
+  border-radius:20px;
+  background:#050506;
+  border:1px solid rgba(255,255,255,.08);
+}
+.point h3{
+  font-size:14px;
+  font-weight:600;
+  color:#fff;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.point h3::before{
+  content:"";
+  width:6px;height:6px;border-radius:50%;background:var(--neon);
+  box-shadow:0 0 10px rgba(87,255,138,.9);
+  flex:0 0 auto;
+}
+.point p{color:var(--muted);font-size:13px;line-height:1.7}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{
+  min-height:280px;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(180deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.015) 100%);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:28px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;top:-1px;left:20%;right:20%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon),var(--neon-2),transparent);
+  opacity:.75;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(87,255,138,.30);
+  box-shadow:0 0 0 1px rgba(87,255,138,.12), 0 20px 60px rgba(0,0,0,.55), 0 0 60px rgba(87,255,138,.07);
+}
+.label{
+  display:inline-flex;
+  align-self:flex-start;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--neon);
+  padding:8px 12px;
+  border:1px solid rgba(87,255,138,.24);
+  border-radius:14px;
+  background:rgba(87,255,138,.06);
+  text-shadow:0 0 16px rgba(87,255,138,.25);
+  line-height:1.45;
+}
+.card h3{
+  margin:24px 0 10px;
+  font-size:26px;
+  letter-spacing:-.03em;
+  font-weight:600;
+  color:#fff;
+}
+.card p{color:#b7bcc3;font-size:14px;line-height:1.75}
+.card-bottom{
+  margin-top:24px;
+  color:#dfe3e8;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.14em;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.card-bottom::before{
+  content:"";width:18px;height:1px;
+  background:linear-gradient(90deg,var(--neon),var(--neon-2));
+  box-shadow:0 0 8px rgba(87,255,138,.75);
+  flex:0 0 auto;
+}
+
+/* blurred coming soon card */
+.card.coming-soon .card-inner{
+  filter:blur(7px) saturate(.4);
+  opacity:.45;
+  user-select:none;
+  pointer-events:none;
+}
+.coming-soon-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.42));
+  z-index:2;
+}
+.coming-soon-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 22px;
+  border-radius:999px;
+  border:1px solid rgba(87,255,138,.35);
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  box-shadow:0 0 24px rgba(87,255,138,.18), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(8px);
+}
+.coming-soon-badge .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--neon);
+  box-shadow:0 0 12px rgba(87,255,138,.95);
+  animation:pulse 1.8s ease-in-out infinite;
+}
+.coming-soon-sub{color:#aeb4bc;font-size:12px;letter-spacing:.08em}
+
+footer{padding:30px 0 40px;color:#7d828a;font-size:12px;position:relative;z-index:1}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-brand{
+  display:flex;align-items:center;gap:10px;
+  color:#e6e8eb;font-weight:600;letter-spacing:.12em;font-size:11px;
+}
+.footer-brand img{
+  width:22px;height:27px;object-fit:contain;
+  filter:drop-shadow(0 0 8px rgba(87,255,138,.4));
+}
+.footer-right{display:flex;align-items:center;gap:16px;color:#9aa0a8}
+.footer-dot{
+  width:4px;height:4px;border-radius:50%;background:var(--neon);
+  box-shadow:0 0 10px rgba(87,255,138,.9);
+}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+@media(max-width:980px){
+  .intro-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 40px)}
+  header{height:68px}
+  .hero{padding:88px 0 76px}
+  .section{padding:62px 0}
+  .card{min-height:240px;padding:26px}
+}
+@media(max-width:420px){
+  .brand span{font-size:11px;letter-spacing:.1em}
+  .brand img{width:26px;height:32px}
+  .back-link span{display:none}
+  .hero h1{font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Domante Limited home">
+      <img src="assets/domante-mark-white.png" alt="">
+      <span>DOMANTE LIMITED</span>
+    </a>
+    <a class="back-link" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span>Back to Domante Limited</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <img class="hero-logo" src="assets/logo-stem.png" alt="Stem Software Integrations logo">
+    <div class="eyebrow">Software &amp; Networking Company</div>
+    <h1>Stem Software <span class="neon">Integrations</span></h1>
+    <p>The other side of the Stem Tech coin. Built under Domante Limited, Stem S.I. bridges systems, software, and people, making technology work together across platforms.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/stem-si" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.515 2.865 8.342 6.839 9.693.5.095.682-.221.682-.492 0-.242-.009-.885-.014-1.737-2.782.62-3.369-1.37-3.369-1.37-.455-1.185-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.003.072 1.531 1.056 1.531 1.056.892 1.566 2.341 1.114 2.91.852.091-.662.35-1.114.636-1.37-2.22-.259-4.555-1.139-4.555-5.07 0-1.12.39-2.036 1.029-2.754-.103-.26-.446-1.303.098-2.716 0 0 .84-.275 2.75 1.052A9.38 9.38 0 0 1 12 7.96c.85.004 1.705.118 2.504.346 1.909-1.327 2.748-1.052 2.748-1.052.546 1.413.202 2.456.1 2.716.64.718 1.028 1.634 1.028 2.754 0 3.941-2.339 4.809-4.566 5.063.359.318.679.944.679 1.902 0 1.373-.012 2.48-.012 2.816 0 .273.18.591.688.491C19.138 20.592 22 16.767 22 12.253 22 6.59 17.523 2 12 2Z"/></svg>
+        <span>View on GitHub</span>
+      </a>
+      <a class="btn" href="index.html#network">
+        <span>Explore the network</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Built to bridge <span style="color:var(--neon);text-shadow:0 0 24px rgba(87,255,138,.25)">worlds.</span></h2>
+        <p>Stem Software Integrations focuses on the practical side of software: the layers, tools, and systems that help technology connect, run, and feel more accessible.</p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-panel reveal reveal-delay-1">
+          <p>Stem is where ideas become working systems. Under Domante Limited, Stem Software Integrations develops software and networking solutions designed to reduce friction between platforms and make technology more usable in the real world.</p>
+          <p>From translation layers and cross-platform compatibility to custom Linux systems and hardware-software testing, our work is driven by one goal: make systems work better together.</p>
+        </div>
+        <div class="intro-points reveal reveal-delay-2">
+          <div class="point">
+            <h3>Cross-platform compatibility</h3>
+            <p>Extending how software works across operating systems and environments.</p>
+          </div>
+          <div class="point">
+            <h3>Linux systems &amp; distros</h3>
+            <p>Building custom Linux experiences and contributing to easier, more approachable Linux use.</p>
+          </div>
+          <div class="point">
+            <h3>Real-world testing</h3>
+            <p>Testing hardware and software across systems, from security setups to smart home ecosystems.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apps">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Apps</h2>
+      </div>
+      <div class="grid">
+        <article class="card reveal reveal-delay-1">
+          <div>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:4px;">
+              <div style="width:68px;height:68px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.10);box-shadow:0 0 24px rgba(87,255,138,.10);flex:0 0 auto;background:#000;">
+                <img src="assets/stemflow-icon.png" alt="Stemflow app icon" style="width:100%;height:100%;object-fit:cover;display:block;">
+              </div>
+              <span class="label">Early Beta</span>
+            </div>
+            <h3>Stemflow <span style="font-size:.62em;color:#a1a6ae;font-weight:500;letter-spacing:-.01em;">v0.0.1</span></h3>
+            <p>A non-subscription-based Jellyfin client with no paywalls or ads. Based on modern Apple software. Currently focusing on the Apple ecosystem before expanding.</p>
+          </div>
+          <div class="card-bottom">UNAVAILABLE DUE TO INSTABILITY</div>
+        </article>
+
+        <article class="card coming-soon reveal reveal-delay-2" aria-label="Coming soon">
+          <div class="card-inner" aria-hidden="true">
+            <div>
+              <span class="label">In development</span>
+              <h3>Coming Soon</h3>
+              <p>Another Stem app is in the works.</p>
+            </div>
+            <div class="card-bottom">STEM S.I. APP</div>
+          </div>
+          <div class="coming-soon-overlay">
+            <div class="coming-soon-badge"><span class="dot" aria-hidden="true"></span>Coming Soon</div>
+          </div>
+        </article>
+
+        <article class="card coming-soon reveal reveal-delay-3" aria-label="Coming soon">
+          <div class="card-inner" aria-hidden="true">
+            <div>
+              <span class="label">In development</span>
+              <h3>Coming Soon</h3>
+              <p>Another Stem app is in the works.</p>
+            </div>
+            <div class="card-bottom">STEM S.I. APP</div>
+          </div>
+          <div class="coming-soon-overlay">
+            <div class="coming-soon-badge"><span class="dot" aria-hidden="true"></span>Coming Soon</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Software projects</h2>
+        <p>What we're building, exploring, and refining.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal reveal-delay-1">
+          <div>
+            <span class="label">In development</span>
+            <h3>Compatibility Layers</h3>
+            <p>Tools and translation layers designed to help software move more freely between operating systems, reducing barriers and making workflows feel native wherever they run.</p>
+          </div>
+          <div class="card-bottom">STEM S.I. PROJECT</div>
+        </article>
+
+        <article class="card reveal reveal-delay-2">
+          <div>
+            <span class="label">Early build</span>
+            <h3>StemOS 1.0</h3>
+            <p>No available information has been provided.</p>
+          </div>
+          <div class="card-bottom">UNAVAILABLE DUE TO INSTABILITY</div>
+        </article>
+
+        <article class="card coming-soon reveal reveal-delay-3" aria-label="Coming soon">
+          <div class="card-inner" aria-hidden="true">
+            <div>
+              <span class="label">Upcoming</span>
+              <h3>Next Project</h3>
+              <p>A new Stem S.I. project is in the works. Details will be shared when it's ready.</p>
+            </div>
+            <div class="card-bottom">STEM S.I. PROJECT</div>
+          </div>
+          <div class="coming-soon-overlay">
+            <div class="coming-soon-badge"><span class="dot" aria-hidden="true"></span>Coming Soon</div>
+            <div class="coming-soon-sub">More from Stem S.I.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer">
+    <span class="footer-brand">
+      <img src="assets/domante-mark-white.png" alt="">
+      DOMANTE LIMITED
+    </span>
+    <span class="footer-right">
+      <span class="footer-dot" aria-hidden="true"></span>
+      <span>Stem Software Integrations</span>
+    </span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { observer.observe(el); });
+  })();
+</script>
+</body>
+</html>
